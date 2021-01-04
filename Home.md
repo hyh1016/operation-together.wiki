@@ -6,4 +6,4 @@ COVID-19에 의해 강제 집콕 생활중인
 
 ---
 
-[개발 일지]()
+[개발 일지](https://github.com/hyh1016/operation-together/wiki/%EA%B0%9C%EB%B0%9C-%EC%9D%BC%EC%A7%80)
