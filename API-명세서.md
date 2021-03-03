@@ -2,31 +2,24 @@
 
 ### `POST /register`: 회원가입
 #### 요청
-- body: 아이디, 닉네임, 비밀번호
+- body: id, name, password
 #### 응답
 - 성공: 200 Ok, { token }
 - 실패: 400 Bad Request
 
 ### `POST /login`: 로그인
 #### 요청
-- body: 아이디, 닉네임, 비밀번호
+- body: id, name, password
 #### 응답
 - 성공: 200 Ok, { token }
 - 실패: 404 Not Found
 
 ### `GET /exist/:id`: 아이디의 유효성 검사 (input focus out으로 사용)
 #### 요청
-- param: 아이디
+- param: id
 #### 응답
 - 성공: 200 Ok (있음)
 - 실패: 404 Not Found (없음)
-
-### `POST /logout`: 로그아웃 API
-#### 요청
-- user: 토큰
-#### 응답
-- 성공: 200 Ok
-- 실패: 400 Bad Request
 
 # Operation (/operations)
 
