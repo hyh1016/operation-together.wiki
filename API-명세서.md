@@ -4,7 +4,7 @@
 #### 요청
 - body: id, name, password
 #### 응답
-- 성공: 200 Ok, { token }
+- 성공: 200 Ok
 - 실패: 400 Bad Request
 
 ### `POST /login`: 로그인
@@ -18,8 +18,8 @@
 #### 요청
 - param: id
 #### 응답
-- 성공: 200 Ok (있음)
-- 실패: 404 Not Found (없음)
+- 있음: 200 Ok, { exist: true }
+- 없음: 200 OK, { exist: false }
 
 # Operation (/operations)
 
