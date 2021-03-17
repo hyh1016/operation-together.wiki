@@ -30,14 +30,14 @@
 - user: 토큰
 #### 응답
 - 성공: 200 Ok, { operations }
-- 실패: 401 Unauthorized or 400 Bad Request
+- 실패: 401 Unauthorized
 
 ### `POST /`: 해당 사용자를 admin으로 새로운 작전 생성
 #### 요청
 - user: 토큰
 #### 응답
-- 성공: 200 Ok, { operation }
-- 실패: 401 Unauthorized or 400 Bad Request
+- 성공: 200 Ok, { operationId }
+- 실패: 401 Unauthorized or 400 Bad Request(form 정보 부족)
 
 ### `GET /:id`: 해당 오퍼레이션에 대한 정보를 불러옴
 ### `PUT /:id`: 해당 오퍼레이션의 정보 수정 (Admin)
