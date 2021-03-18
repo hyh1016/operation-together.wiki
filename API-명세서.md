@@ -51,7 +51,7 @@
 - 성공: 200 Ok, { operation }
 - 실패: 401 Unauthorized or 400 Bad Request
 
-### `POST /join`: 해당 오퍼레이션에 참가
+### `PUT /join`: 해당 오퍼레이션에 참가
 #### 요청
 - user: 토큰
 - body: operation id, password
@@ -60,7 +60,7 @@
 - 성공: 200 ok
 - 실패: 400 Bad request
 
-### `DELETE /:id/leave`: 해당 오퍼레이션에서 탈퇴
+### `PUT /:id/leave`: 해당 오퍼레이션에서 탈퇴
 #### 요청
 - user: 토큰
 #### 응답
