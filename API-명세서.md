@@ -1,87 +1,346 @@
-# User (/users)
+# `/users`
 
-### `POST /register`: 회원가입
-#### 요청
-- body: id, name, password
-#### 응답
-- 성공: 200 Ok
-- 실패: 400 Bad Request
+### 회원가입
 
-### `POST /login`: 로그인
-#### 요청
-- body: id, name, password
-#### 응답
-- 성공: 200 Ok, { token }
-- 실패: 404 Not Found
+```java
+POST /register
+```
 
-### `GET /exist/:id`: 아이디의 유효성 검사 (input focus out으로 사용)
-#### 요청
-- param: id
-#### 응답
-- 있음: 200 Ok, { exist: true }
-- 없음: 200 OK, { exist: false }
+- Request
+
+    ```java
+    Body {
+    	id: string,
+    	nickname: string,
+    	password: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK
+
+    // fail
+    400 Bad Request
+    ```
+
+### 로그인
+
+```java
+POST /login
+```
+
+- Request
+
+    ```java
+    Body {
+    	id: string,
+    	password: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK, { token: string }
+
+    // fail
+    400 Bad Request
+    ```
+
+### 사용중인 아이디인지 검사
+
+```java
+GET /exist/:id
+```
+
+- Request
+
+    ```java
+    Params {
+    	id: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // exist
+    200 OK, { exist: true }
+
+    // not exist
+    200 OK, { exist: false }
+    ```
+
+### 로그인 중인 사용자의 정보 반환
+
+```java
+GET /me
+```
+
+- Request
+
+    ```java
+    User {
+    	id: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK, { id: string, nickname: string }
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+### 닉네임 변경
+
+```java
+PUT /
+```
+
+- Request
+
+    ```java
+    Body {
+    	nickname: string,
+    }
+
+    User {
+    	id: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
 
 ---
 
-# Operation (/operations)
+# `/operations`
 
-토큰 분석하여 해당 user에 대한 필터링 동작
+해당 url을 통한 모든 요청은 다음의 정보를 요구한다.
 
-### `GET /`: 해당 사용자가 참여 중인 작전 모두 반환
-#### 요청
-- user: 토큰
-#### 응답
-- 성공: 200 Ok, { operations }
-- 실패: 401 Unauthorized
+```java
+User {
+	id: string,
+}
+```
 
-### `POST /`: 해당 사용자를 admin으로 새로운 작전 생성
-#### 요청
-- user: 토큰
-#### 응답
-- 성공: 200 Ok, { operationId }
-- 실패: 401 Unauthorized or 400 Bad Request(form 정보 부족)
+### 작전 생성
 
-### `GET /:id`: 해당 오퍼레이션에 대한 정보를 불러옴
-### `PUT /:id`: 해당 오퍼레이션의 정보 수정 (Admin)
-### `DELETE /:id`: 해당 오퍼레이션 삭제 (Admin)
-토큰 분석하여 user-operation 관계에 있는 operation일 때에만 정상 동작
-#### 요청
-- user: 토큰
-#### 응답
-- 성공: 200 Ok, { operation }
-- 실패: 401 Unauthorized or 400 Bad Request
+```java
+POST /
+```
 
-### `PUT /join`: 해당 오퍼레이션에 참가
-#### 요청
-- user: 토큰
-- body: operation id, password
+- Request
 
-#### 응답
-- 성공: 200 ok
-- 실패: 400 Bad request
+    ```java
+    Body {
+    	title: string;
+      code: string;
+      startDate: string;
+      endDate: string;
+      color: string;
+    }
+    ```
 
-### `PUT /leave/:id`: 해당 오퍼레이션에서 탈퇴
-#### 요청
-- user: 토큰
-#### 응답
-- 성공: 200 ok
-- 실패: 400 Bad request
+- Response
+
+    ```java
+    // success
+    200 OK, { operation: Operation }
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+### 특정 아이디를 갖는 작전 반환
+
+```java
+GET /:id
+```
+
+- Request
+
+    ```java
+    Params {
+    	id: number,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK, { operation: Operation }
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+### 특정 아이디를 갖는 작전 수정
+
+```java
+PUT /:id
+```
+
+- Request
+
+    ```java
+    Params {
+    	id: number,
+    }
+
+    Body {
+      title: string;
+      code: string;
+      startDate: string;
+      endDate: string;
+      color: string;
+      adminId?: string;
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+### 특정 작전에 사용자 추가
+
+```java
+POST /user
+```
+
+- Request
+
+    ```java
+    Body {
+    	id: string,
+    	code: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK, { operation: Operation }
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+### 특정 작전에서 사용자 제거
+
+```java
+DELETE /user/:id
+```
+
+- Request
+
+    ```java
+    Params {
+    	id: number,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
 
 ---
 
-# Chart (/charts)
+# `/charts`
 
-### `POST /`: 차트 생성
-### `DELETE /`: 차트 삭제 (Admin)
-#### 요청
-- user: 토큰
-#### 응답
-- 성공: 200 Ok
-- 실패: 401 Unauthorized or 400 Bad Request
+해당 url을 통한 모든 요청은 다음의 정보를 요구한다.
 
-### `GET /:operationid`: 요청한 작전의 차트를 모두 불러옴
-#### 요청
-- param: 작전 아이디
-#### 응답
-- 성공: 200 Ok
-- 실패: 401 Unauthorized or 400 Bad Request
+```java
+User {
+	id: string,
+}
+```
+
+### 차트 생성
+
+```java
+POST /
+```
+
+- Request
+
+    ```java
+    Body {
+    	operationId: number,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+### 특정 작전, 특정 일자에 차트를 생성한 사용자 리스트 반환
+
+```java
+GET /:id/:date
+```
+
+- Request
+
+    ```java
+    Params {
+    	id: number,
+    	date: string,
+    }
+    ```
+
+- Response
+
+    ```java
+    // success
+    200 OK, { users: User[] }
+
+    // fail
+    400 Bad Request
+    401 Unauthorized
+    ```
+
+---
